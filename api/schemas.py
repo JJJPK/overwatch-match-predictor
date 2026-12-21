@@ -76,3 +76,42 @@ class ModelInfoResponse(BaseModel):
     default_model_key: str
     models_loaded: list[str]
     benchmark_summary: dict[str, Any]
+
+
+class OW2PredictRequest(BaseModel):
+    blue_heroes: list[str] = Field(
+        ...,
+        min_length=1,
+        max_length=5,
+        examples=[["winston", "tracer", "genji", "ana", "kiriko"]],
+        description="OW2 5v5 Blue team roster (1–5 hero keys from GET /ow2/meta).",
+    )
+    red_heroes: list[str] = Field(
+        ...,
+        min_length=1,
+        max_length=5,
+        examples=[["ramattra", "sojourn", "cassidy", "baptiste", "lucio"]],
+        description="OW2 5v5 Red team roster (1–5 hero keys from GET /ow2/meta).",
+    )
+    platform: Literal["pc", "console"] = "pc"
+    gamemode: Literal["competitive", "quickplay"] = "competitive"
+    region: Literal["asia", "americas", "europe"] = "asia"
+    competitive_division: Literal[
+        "all",
+        "bronze",
+        "silver",
+        "gold",
+        "platinum",
+        "emerald",
+        "diamond",
+        "master",
+        "grandmaster",
+    ] = "all"
+    map_key: str = "all"
+    prior_strength: float = Field(10.0, ge=0.0, le=100.0)
+    use_live: bool = True
+
+    @field_validator("blue_heroes", "red_heroes")
+    @classmethod
+    def normalize_keys(cls, heroes: list[str]) -> list[str]:
+        return [h.strip().lower() for h in heroes]

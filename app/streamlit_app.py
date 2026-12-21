@@ -18,6 +18,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from src.config import HERO_LIST, METRICS_DIR, PLOTS_DIR  # noqa: E402
+from src.ow2_live import DIVISIONS, GAMEMODES, PLATFORMS, REGIONS, OW2LiveService  # noqa: E402
 from src.predictor import MODEL_LABELS, MatchPredictorService  # noqa: E402
 
 st.set_page_config(
@@ -33,6 +34,11 @@ API_BASE_URL = os.getenv("API_BASE_URL", "").rstrip("/")
 @st.cache_resource
 def get_local_service() -> MatchPredictorService:
     return MatchPredictorService()
+
+
+@st.cache_resource
+def get_ow2_service() -> OW2LiveService:
+    return OW2LiveService()
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -130,9 +136,189 @@ def main() -> None:
         ),
     )
 
-    tab_predict, tab_bench, tab_mlops = st.tabs(
-        ["⚔️ Live Match Predictor", "📊 Model Benchmarks & Calibration", "⚙️ MLOps Architecture"]
+    ow2_svc = get_ow2_service()
+    tab_ow2, tab_predict, tab_bench, tab_mlops = st.tabs(
+        [
+            "🔥 OW2 5v5 Live Meta",
+            "⚔️ ML Predictor (6v6)",
+            "📊 Model Benchmarks & Calibration",
+            "⚙️ MLOps Architecture",
+        ]
     )
+
+    with tab_ow2:
+        st.subheader("Overwatch 2 (5v5) Live Matchup Estimator — OverFast API")
+        st.caption(
+            "Pulls live hero **winrate, pickrate, and banrate** for all **55 OW2 heroes** across "
+            "**59 maps** from OverFast API, regularized with **Empirical Bayes shrinkage** toward 50% "
+            "(since Blizzard does not expose individual 5v5 match histories)."
+        )
+
+        f1, f2, f3, f4, f5 = st.columns(5)
+        with f1:
+            ow2_region = st.selectbox("Region", options=list(REGIONS), index=0, key="ow2_region")
+        with f2:
+            ow2_platform = st.selectbox("Platform", options=list(PLATFORMS), index=0, key="ow2_platform")
+        with f3:
+            ow2_mode = st.selectbox("Mode", options=list(GAMEMODES), index=0, key="ow2_mode")
+        with f4:
+            ow2_div = st.selectbox("Tier", options=list(DIVISIONS), index=0, key="ow2_div")
+        with f5:
+            map_keys = ["all"] + [m["key"] for m in ow2_svc.maps_list]
+            ow2_map = st.selectbox(
+                "Map",
+                options=map_keys,
+                index=0,
+                format_func=lambda k: "All Maps" if k == "all" else ow2_svc.maps_by_key.get(k, {}).get("name", k),
+                key="ow2_map",
+            )
+
+        ow2_prior = st.slider(
+            "Empirical Bayes prior strength (shrinks low-pickrate noise toward 50%)",
+            min_value=0.0,
+            max_value=40.0,
+            value=10.0,
+            step=1.0,
+            key="ow2_prior",
+        )
+
+        ow2_hero_keys = sorted(ow2_svc.heroes_by_key.keys())
+
+        def _ow2_label(k: str) -> str:
+            h = ow2_svc.heroes_by_key.get(k, {})
+            return f"{h.get('name', k.title())} ({h.get('role', '').title()})"
+
+        col_b5, col_r5 = st.columns(2)
+        with col_b5:
+            st.markdown("#### 🔵 Blue Team (5v5)")
+            ow2_blue = st.multiselect(
+                "Select 1–5 Blue OW2 heroes",
+                options=ow2_hero_keys,
+                default=[k for k in ["winston", "tracer", "genji", "ana", "kiriko"] if k in ow2_hero_keys],
+                max_selections=5,
+                format_func=_ow2_label,
+                key="ow2_blue",
+            )
+        with col_r5:
+            st.markdown("#### 🔴 Red Team (5v5)")
+            ow2_red = st.multiselect(
+                "Select 1–5 Red OW2 heroes",
+                options=ow2_hero_keys,
+                default=[k for k in ["ramattra", "sojourn", "cassidy", "baptiste", "lucio"] if k in ow2_hero_keys],
+                max_selections=5,
+                format_func=_ow2_label,
+                key="ow2_red",
+            )
+
+        if not ow2_blue or not ow2_red:
+            st.warning("Select at least 1 hero for both Blue and Red teams.")
+        else:
+            ow2_res = ow2_svc.predict_5v5(
+                blue_heroes=ow2_blue,
+                red_heroes=ow2_red,
+                platform=ow2_platform,
+                gamemode=ow2_mode,
+                region=ow2_region,
+                competitive_division=ow2_div,
+                map_key=ow2_map,
+                prior_strength=ow2_prior,
+                use_live=True,
+            )
+            bp5 = ow2_res["blue_win_probability"]
+            rp5 = ow2_res["red_win_probability"]
+
+            st.markdown("---")
+            k1, k2, k3 = st.columns(3)
+            k1.metric("🔵 Blue Win Probability (5v5)", f"{bp5 * 100:.1f}%")
+            k2.metric("🔴 Red Win Probability (5v5)", f"{rp5 * 100:.1f}%")
+            k3.metric("Data Source", ow2_res["data_source"].replace("_", " ").title())
+            st.progress(bp5, text=f"Blue {bp5 * 100:.1f}%  |  Red {rp5 * 100:.1f}%  (Empirical Bayes Log-Odds)")
+
+            rc1, rc2 = st.columns(2)
+            with rc1:
+                st.markdown("##### 🔵 Blue Roster Breakdown")
+                st.dataframe(
+                    pd.DataFrame(ow2_res["blue_roster"])[
+                        ["name", "role", "raw_winrate_pct", "adjusted_winrate_pct", "pickrate_pct", "banrate_pct"]
+                    ].rename(
+                        columns={
+                            "name": "Hero",
+                            "role": "Role",
+                            "raw_winrate_pct": "Raw WR %",
+                            "adjusted_winrate_pct": "Bayes WR %",
+                            "pickrate_pct": "Pick %",
+                            "banrate_pct": "Ban %",
+                        }
+                    ),
+                    use_container_width=True,
+                    hide_index=True,
+                )
+            with rc2:
+                st.markdown("##### 🔴 Red Roster Breakdown")
+                st.dataframe(
+                    pd.DataFrame(ow2_res["red_roster"])[
+                        ["name", "role", "raw_winrate_pct", "adjusted_winrate_pct", "pickrate_pct", "banrate_pct"]
+                    ].rename(
+                        columns={
+                            "name": "Hero",
+                            "role": "Role",
+                            "raw_winrate_pct": "Raw WR %",
+                            "adjusted_winrate_pct": "Bayes WR %",
+                            "pickrate_pct": "Pick %",
+                            "banrate_pct": "Ban %",
+                        }
+                    ),
+                    use_container_width=True,
+                    hide_index=True,
+                )
+
+            recs = ow2_res.get("swap_recommendations_for_blue", [])
+            if recs:
+                st.markdown("##### 💡 Top Role-Matched Swap Suggestions (Blue Team)")
+                st.dataframe(
+                    pd.DataFrame(recs)[
+                        ["role", "replace_name", "suggest_name", "winrate_lift_pp", "suggested_adj_winrate_pct", "suggested_pickrate_pct"]
+                    ].rename(
+                        columns={
+                            "role": "Role",
+                            "replace_name": "Replace",
+                            "suggest_name": "Swap To",
+                            "winrate_lift_pp": "Est. Lift (pp)",
+                            "suggested_adj_winrate_pct": "Bayes WR %",
+                            "suggested_pickrate_pct": "Pick %",
+                        }
+                    ),
+                    use_container_width=True,
+                    hide_index=True,
+                )
+
+            with st.expander("📋 Full Live Hero Meta Table (Selected Region / Tier / Map)"):
+                full_stats, _ = ow2_svc.get_hero_stats(
+                    platform=ow2_platform,
+                    gamemode=ow2_mode,
+                    region=ow2_region,
+                    competitive_division=ow2_div,
+                    map_key=ow2_map,
+                    use_live=True,
+                )
+                meta_rows = []
+                for hkey, st_row in full_stats.items():
+                    hmeta = ow2_svc.heroes_by_key.get(hkey, {})
+                    meta_rows.append(
+                        {
+                            "Hero": hmeta.get("name", hkey.title()),
+                            "Role": hmeta.get("role", "").title(),
+                            "Winrate %": st_row.get("winrate", 0.0),
+                            "Pickrate %": st_row.get("pickrate", 0.0),
+                            "Banrate %": st_row.get("banrate", 0.0),
+                        }
+                    )
+                if meta_rows:
+                    st.dataframe(
+                        pd.DataFrame(meta_rows).sort_values("Winrate %", ascending=False),
+                        use_container_width=True,
+                        hide_index=True,
+                    )
 
     with tab_predict:
         col_blue, col_red = st.columns(2)

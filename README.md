@@ -1,6 +1,8 @@
 # Overwatch Match Outcome Predictor (End-to-End MLOps)
 
-Calibrated win-probability prediction for **Overwatch** team compositions across **39,733 real competitive & quick-play matches**, enriched via the live **OverFast REST API**, benchmarked across four model families, and served with **FastAPI**, **Docker**, **GitHub Actions CI**, and **Streamlit**.
+Dual-mode **Overwatch 2 (5v5 Live Meta)** & **Historical Match Benchmark (39,733 matches)** MLOps project:
+1. **🔥 OW2 5v5 Live Meta Mode (`OverFast REST API`)** — Fetches live hero **winrates, pickrates, and banrates** for **55 OW2 heroes** across **59 maps**, sliced by region (`asia` / `americas` / `europe`), platform, and competitive tier (`bronze` → `grandmaster`). Uses **Empirical Bayes shrinkage** toward a 50% prior and symmetric **log-odds aggregation** to estimate 5v5 matchups and suggest role-matched hero swaps.
+2. **⚔️ Verified Supervised ML Benchmark (`39,733 Real Matches`)** — Trains and compares **Logistic Regression**, **XGBoost**, **LightGBM**, and a **PyTorch Residual MLP** with chronological splits, antisymmetric features, calibration curves, **FastAPI**, **Docker**, **GitHub Actions CI**, and **Streamlit**.
 
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -14,13 +16,16 @@ Calibrated win-probability prediction for **Overwatch** team compositions across
 
 ```mermaid
 flowchart LR
-    Z["Zenodo OverTrack Dataset\n(39,733 usable matches)"] --> I["src/data_ingest.py"]
-    O["OverFast REST API\n(hero metadata & roles)"] --> I
+    Z["Zenodo OverTrack Dataset\n(39,733 usable 6v6 matches)"] --> I["src/data_ingest.py"]
+    O["OverFast REST API\n(55 OW2 heroes, 59 maps, live stats)"] --> I
+    O --> OW2["src/ow2_live.py\nEmpirical Bayes Log-Odds\n5v5 Estimator + Swap Recs"]
     I --> F["src/features.py\n38 leak-free antisymmetric features"]
     F --> T["src/train.py\nChronological 70/15/15 split\n+ symmetric swap aug"]
     T --> M["artifacts/models/\nLogReg | XGBoost | LightGBM | PyTorch ResMLP"]
-    M --> API["api/main.py\nFastAPI + Pydantic v2\n(Dockerized)"]
-    API --> UI["app/streamlit_app.py\nInteractive Demo & Diagnostics"]
+    M --> API["api/main.py\nFastAPI + Pydantic v2\n(/predict & /ow2/predict)"]
+    OW2 --> API
+    API --> UI["app/streamlit_app.py\nOW2 5v5 Live + ML Diagnostics"]
+    OW2 --> UI
     M --> UI
 ```
 
