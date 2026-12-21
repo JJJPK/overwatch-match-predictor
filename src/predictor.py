@@ -79,15 +79,56 @@ class MatchPredictorService:
             return float(1.0 / (1.0 + np.exp(-(logit / self.pytorch_temperature))))
         return float(self.models[model_key].predict_proba(x_2d)[0, 1])
 
-    def _explain_features(self, x: np.ndarray, top_k: int = 8) -> list[dict[str, Any]]:
-        """Approximate per-feature log-odds contribution using the standardized LogReg weights."""
-        if "logreg" not in self.models:
-            return []
-        pipe = self.models["logreg"]
-        scaler = pipe.named_steps["scaler"]
-        clf = pipe.named_steps["clf"]
-        x_scaled = scaler.transform(x.reshape(1, -1))[0]
-        contribs = x_scaled * clf.coef_[0]
+    def _explain_features(
+        self,
+        model_key: str,
+        x: np.ndarray,
+        top_k: int = 8,
+    ) -> tuple[str, float, list[dict[str, Any]]]:
+        """Compute exact per-feature log-odds attributions.
+
+        - LightGBM: exact C++ TreeSHAP via `predict(..., pred_contrib=True)`
+        - XGBoost:  exact C++ TreeSHAP via `Booster.predict(DMatrix, pred_contribs=True)`
+        - LogReg / PyTorch fallback: exact standardized linear log-odds contributions
+        """
+        x_2d = x.reshape(1, -1)
+        method = "linear_log_odds_approx"
+        base_value = 0.0
+        contribs: np.ndarray | None = None
+
+        if model_key == "lightgbm" and "lightgbm" in self.models:
+            raw = self.models["lightgbm"].predict(x_2d, pred_contrib=True)[0]
+            contribs = np.asarray(raw[:-1], dtype=np.float64)
+            base_value = float(raw[-1])
+            method = "exact_treeshap_lightgbm"
+        elif model_key == "xgboost" and "xgboost" in self.models:
+            import xgboost as xgb
+
+            dm = xgb.DMatrix(x_2d)
+            xgb_model = self.models["xgboost"]
+            iter_range = (
+                (0, xgb_model.best_iteration + 1)
+                if getattr(xgb_model, "best_iteration", None) is not None
+                else (0, 0)
+            )
+            raw = xgb_model.get_booster().predict(
+                dm, pred_contribs=True, iteration_range=iter_range
+            )[0]
+            contribs = np.asarray(raw[:-1], dtype=np.float64)
+            base_value = float(raw[-1])
+            method = "exact_treeshap_xgboost"
+        elif "logreg" in self.models:
+            pipe = self.models["logreg"]
+            scaler = pipe.named_steps["scaler"]
+            clf = pipe.named_steps["clf"]
+            x_scaled = scaler.transform(x_2d)[0]
+            contribs = x_scaled * clf.coef_[0]
+            base_value = float(clf.intercept_[0])
+            method = "exact_linear_logreg" if model_key == "logreg" else "linear_log_odds_approx"
+
+        if contribs is None:
+            return method, base_value, []
+
         order = np.argsort(np.abs(contribs))[::-1][:top_k]
         items: list[dict[str, Any]] = []
         for idx in order:
@@ -110,7 +151,7 @@ class MatchPredictorService:
                     "favors": "blue" if contribs[idx] > 0 else "red",
                 }
             )
-        return items
+        return method, round(base_value, 4), items
 
     def predict(
         self,
@@ -140,6 +181,7 @@ class MatchPredictorService:
 
         blue_win_prob = self._predict_single_proba(chosen_key, x)
         red_win_prob = 1.0 - blue_win_prob
+        explanation_method, base_value, drivers = self._explain_features(chosen_key, x, top_k=8)
 
         all_model_probs = {
             k: round(self._predict_single_proba(k, x), 4) for k in self.available_models()
@@ -153,6 +195,8 @@ class MatchPredictorService:
             "predicted_winner": "blue" if blue_win_prob >= 0.5 else "red",
             "confidence": round(max(blue_win_prob, red_win_prob), 4),
             "all_models_blue_prob": all_model_probs,
-            "top_drivers": self._explain_features(x, top_k=8),
+            "explanation_method": explanation_method,
+            "shap_base_value": base_value,
+            "top_drivers": drivers,
             "supported_heroes_count": len(HERO_LIST),
         }

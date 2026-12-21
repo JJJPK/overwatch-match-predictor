@@ -484,7 +484,17 @@ def main() -> None:
                 plt.close(fig)
 
             with c_right:
-                st.markdown("#### Key Matchup Drivers (Log-Odds)")
+                method = result.get("explanation_method", "linear_log_odds_approx")
+                base_val = result.get("shap_base_value", 0.0)
+                if method == "exact_treeshap_lightgbm":
+                    exp_title = "#### Exact TreeSHAP Drivers (LightGBM)"
+                elif method == "exact_treeshap_xgboost":
+                    exp_title = "#### Exact TreeSHAP Drivers (XGBoost)"
+                elif method == "exact_linear_logreg":
+                    exp_title = "#### Exact Log-Odds Drivers (LogReg)"
+                else:
+                    exp_title = "#### Key Matchup Drivers (Linear Approx.)"
+                st.markdown(exp_title)
                 drivers = result.get("top_drivers", [])
                 if drivers:
                     drv_df = pd.DataFrame(drivers).iloc[::-1]
@@ -492,10 +502,11 @@ def main() -> None:
                     bar_colors = ["#3b82f6" if f == "blue" else "#ef4444" for f in drv_df["favors"]]
                     ax.barh(drv_df["label"], drv_df["log_odds_contribution"], color=bar_colors, height=0.6)
                     ax.axvline(0.0, color="#334155", linewidth=1)
-                    ax.set_xlabel("← Favors Red   |   Log-Odds Contribution   |   Favors Blue →")
+                    ax.set_xlabel("← Favors Red   |   SHAP Log-Odds Impact   |   Favors Blue →")
                     fig.tight_layout()
                     st.pyplot(fig)
                     plt.close(fig)
+                    st.caption(f"Method: `{method}` · Base value (log-odds): `{base_val:+.4f}`")
                 else:
                     st.info("Mirror matchup — antisymmetric feature differences are zero (50/50).")
 

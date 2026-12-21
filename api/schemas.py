@@ -62,6 +62,8 @@ class PredictResponse(BaseModel):
     predicted_winner: Literal["blue", "red"]
     confidence: float
     all_models_blue_prob: dict[str, float]
+    explanation_method: str
+    shap_base_value: float
     top_drivers: list[FeatureDriver]
     supported_heroes_count: int
 

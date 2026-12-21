@@ -37,6 +37,7 @@ flowchart LR
 - **Chronological Evaluation Split (70 / 15 / 15):** Models train on the oldest 27,813 matches, validate on the next 5,960, and are evaluated on the newest **5,960** matches (`2020-02-14` → `2020-05-26`) to avoid future patch/meta leakage.
 - **Voluntary-Uploader Side-Bias Correction:** Raw OverTrack.gg uploads skew Blue team win rate to **55.63%**. Representing every matchup with strictly **antisymmetric features** (`f(Blue) - f(Red)`) paired with symmetric team-swap augmentation enforces `P(A beats B) + P(B beats A) ≈ 1.0`.
 - **Post-Hoc Calibration:** The PyTorch Residual MLP uses validation **temperature scaling** (`T = 1.0747`), reducing Expected Calibration Error (ECE) by **20.5%** (`0.0146` → `0.0116`) and improving Log-Loss (`0.5646` → `0.5642`).
+- **Exact TreeSHAP Explainability:** Per-match predictions from **LightGBM** and **XGBoost** return exact C++ **TreeSHAP** log-odds attributions (`pred_contrib=True` / `pred_contribs=True`, verified for Shapley additivity in `tests/test_shap.py`) with zero heavyweight dependency bloat.
 - **Live REST Metadata Integration:** Hero display names, portraits, and roles are synced from [OverFast API](https://overfast-api.tekrop.fr/) with graceful offline fallback.
 
 ---
