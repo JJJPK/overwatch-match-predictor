@@ -12,14 +12,17 @@ from api.schemas import (
     HealthResponse,
     ModelInfoResponse,
     OW2PredictRequest,
+    OWCSPredictRequest,
     PredictRequest,
     PredictResponse,
 )
 from src.ow2_live import DIVISIONS, GAMEMODES, PLATFORMS, REGIONS, OW2LiveService
+from src.owcs import OWCSService
 from src.predictor import MatchPredictorService
 
 service: MatchPredictorService | None = None
 ow2_service: OW2LiveService | None = None
+owcs_service: OWCSService | None = None
 
 
 @asynccontextmanager
@@ -165,3 +168,30 @@ def predict_ow2_5v5(payload: OW2PredictRequest) -> dict[str, Any]:
         prior_strength=payload.prior_strength,
         use_live=payload.use_live,
     )
+
+
+def _get_owcs_service() -> OWCSService:
+    global owcs_service
+    if owcs_service is None:
+        owcs_service = OWCSService()
+    return owcs_service
+
+
+@app.get("/owcs/meta", tags=["owcs-pro"])
+def owcs_meta() -> dict[str, Any]:
+    svc = _get_owcs_service()
+    return {
+        "source": svc.snapshot.get("source", "Liquipedia Overwatch Wiki API"),
+        "match_count": len(svc.matches),
+        "tournaments": svc.tournaments,
+        "teams": svc.teams,
+        "leaderboard": svc.leaderboard(),
+        "top_bans": svc.top_bans(15),
+        "recent_matches": list(reversed(svc.matches[-20:])),
+    }
+
+
+@app.post("/owcs/predict", tags=["owcs-pro"])
+def predict_owcs_match(payload: OWCSPredictRequest) -> dict[str, Any]:
+    svc = _get_owcs_service()
+    return svc.predict_match(payload.team1, payload.team2)

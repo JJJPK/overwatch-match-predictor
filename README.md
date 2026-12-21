@@ -1,8 +1,9 @@
 # Overwatch Match Outcome Predictor (End-to-End MLOps)
 
-Dual-mode **Overwatch 2 (5v5 Live Meta)** & **Historical Match Benchmark (39,733 matches)** MLOps project:
+Tri-mode **Overwatch 2 (5v5 Live Meta)**, **OWCS 2026 Pro Esports**, & **Historical Match Benchmark (39,733 matches)** MLOps project:
 1. **🔥 OW2 5v5 Live Meta Mode (`OverFast REST API`)** — Fetches live hero **winrates, pickrates, and banrates** for **55 OW2 heroes** across **59 maps**, sliced by region (`asia` / `americas` / `europe`), platform, and competitive tier (`bronze` → `grandmaster`). Uses **Empirical Bayes shrinkage** toward a 50% prior and symmetric **log-odds aggregation** to estimate 5v5 matchups and suggest role-matched hero swaps.
-2. **⚔️ Verified Supervised ML Benchmark (`39,733 Real Matches`)** — Trains and compares **Logistic Regression**, **XGBoost**, **LightGBM**, and a **PyTorch Residual MLP** with chronological splits, antisymmetric features, calibration curves, **FastAPI**, **Docker**, **GitHub Actions CI**, and **Streamlit**.
+2. **🏆 OWCS 2026 Pro Esports Mode (`Liquipedia Overwatch Wiki API`)** — Parses real **OWCS 2026** tournament series (**69 matches** across World Finals, Midseason Championship, Champions Clash, EMEA / NA / Korea Stage 3), computes chronological **Elo power rankings**, tracks **pro hero bans**, and serves head-to-head series win probabilities.
+3. **⚔️ Verified Supervised ML Benchmark (`39,733 Real Matches`)** — Trains and compares **Logistic Regression**, **XGBoost**, **LightGBM**, and a **PyTorch Residual MLP** with chronological splits, antisymmetric features, calibration curves, **FastAPI**, **Docker**, **GitHub Actions CI**, and **Streamlit**.
 
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -17,16 +18,15 @@ Dual-mode **Overwatch 2 (5v5 Live Meta)** & **Historical Match Benchmark (39,733
 ```mermaid
 flowchart LR
     Z["Zenodo OverTrack Dataset\n(39,733 usable 6v6 matches)"] --> I["src/data_ingest.py"]
-    O["OverFast REST API\n(55 OW2 heroes, 59 maps, live stats)"] --> I
-    O --> OW2["src/ow2_live.py\nEmpirical Bayes Log-Odds\n5v5 Estimator + Swap Recs"]
+    O["OverFast REST API\n(55 OW2 heroes, 59 maps, live stats)"] --> OW2["src/ow2_live.py\nEmpirical Bayes Log-Odds\n5v5 Estimator + Swap Recs"]
+    L["Liquipedia Wiki API\n(69 OWCS 2026 pro series + bans)"] --> OWCS["src/owcs.py\nChronological Elo Ratings\n+ Pro Hero Ban Analytics"]
     I --> F["src/features.py\n38 leak-free antisymmetric features"]
     F --> T["src/train.py\nChronological 70/15/15 split\n+ symmetric swap aug"]
     T --> M["artifacts/models/\nLogReg | XGBoost | LightGBM | PyTorch ResMLP"]
-    M --> API["api/main.py\nFastAPI + Pydantic v2\n(/predict & /ow2/predict)"]
+    M --> API["api/main.py\nFastAPI + Pydantic v2\n(/predict, /ow2/predict, /owcs/predict)"]
     OW2 --> API
-    API --> UI["app/streamlit_app.py\nOW2 5v5 Live + ML Diagnostics"]
-    OW2 --> UI
-    M --> UI
+    OWCS --> API
+    API --> UI["app/streamlit_app.py\nOW2 5v5 + OWCS + ML Diagnostics"]
 ```
 
 ---

@@ -115,3 +115,8 @@ class OW2PredictRequest(BaseModel):
     @classmethod
     def normalize_keys(cls, heroes: list[str]) -> list[str]:
         return [h.strip().lower() for h in heroes]
+
+
+class OWCSPredictRequest(BaseModel):
+    team1: str = Field(..., min_length=1, examples=["Team Falcons"])
+    team2: str = Field(..., min_length=1, examples=["Team Liquid"])

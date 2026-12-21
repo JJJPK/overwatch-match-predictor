@@ -1,0 +1,3580 @@
+{
+  "source": "Liquipedia Overwatch Wiki API",
+  "tournaments": [
+    {
+      "page": "Overwatch_Champions_Series/2026/World_Finals",
+      "label": "OWCS 2026 World Finals",
+      "matches": 23
+    },
+    {
+      "page": "Overwatch_Champions_Series/2026/Midseason_Championship",
+      "label": "OWCS 2026 Midseason Championship",
+      "matches": 8
+    },
+    {
+      "page": "Overwatch_Champions_Series/2026/Champions_Clash",
+      "label": "OWCS 2026 Champions Clash",
+      "matches": 16
+    },
+    {
+      "page": "Overwatch_Champions_Series/2026/EMEA/Stage_3",
+      "label": "OWCS 2026 EMEA Stage 3",
+      "matches": 6
+    },
+    {
+      "page": "Overwatch_Champions_Series/2026/NA/Stage_3",
+      "label": "OWCS 2026 NA Stage 3",
+      "matches": 6
+    },
+    {
+      "page": "Overwatch_Champions_Series/2026/Asia/Stage_3/Korea",
+      "label": "OWCS 2026 Korea Stage 3",
+      "matches": 10
+    }
+  ],
+  "matches": [
+    {
+      "tournament": "OWCS 2026 EMEA Stage 3",
+      "date": "2026-10-30",
+      "team1": "Twisted Minds",
+      "team2": "Team Risk",
+      "score1": 3,
+      "score2": 0,
+      "winner": "Twisted Minds",
+      "bans": [
+        "freja",
+        "jetpack cat",
+        "d.mon",
+        "kiriko",
+        "zarya",
+        "lucio"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Twisted Minds",
+          "bans": [
+            "freja",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Twisted Minds",
+          "bans": [
+            "d.mon",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Twisted Minds",
+          "bans": [
+            "zarya",
+            "lucio"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 EMEA Stage 3",
+      "date": "2026-10-30",
+      "team1": "Team Peps",
+      "team2": "1234",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Team Peps",
+      "bans": [
+        "zarya",
+        "bastion",
+        "vendetta",
+        "d.va",
+        "freja",
+        "jetpack cat",
+        "orisa",
+        "tracer"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Team Peps",
+          "bans": [
+            "zarya",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Team Peps",
+          "bans": [
+            "vendetta",
+            "d.va"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "1234",
+          "bans": [
+            "freja",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Team Peps",
+          "bans": [
+            "orisa",
+            "tracer"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 NA Stage 3",
+      "date": "2026-10-30",
+      "team1": "Team Liquid",
+      "team2": "The Kafe",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Team Liquid",
+      "bans": [
+        "zarya",
+        "freja",
+        "bastion",
+        "d.mon",
+        "kiriko",
+        "d.va",
+        "vendetta",
+        "jetpack cat"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Team Liquid",
+          "bans": [
+            "zarya",
+            "freja"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "The Kafe",
+          "bans": [
+            "bastion",
+            "d.mon"
+          ]
+        },
+        {
+          "map": "Paraiso",
+          "winner": "Team Liquid",
+          "bans": [
+            "kiriko",
+            "d.va"
+          ]
+        },
+        {
+          "map": "Runasapi",
+          "winner": "Team Liquid",
+          "bans": [
+            "vendetta",
+            "jetpack cat"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 NA Stage 3",
+      "date": "2026-10-30",
+      "team1": "Dallas Fuel",
+      "team2": "Spacestation Gaming",
+      "score1": 3,
+      "score2": 0,
+      "winner": "Dallas Fuel",
+      "bans": [
+        "d.va",
+        "tracer",
+        "lucio",
+        "d.mon",
+        "zarya",
+        "jetpack cat"
+      ],
+      "maps": [
+        {
+          "map": "Busan",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "d.va",
+            "tracer"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "lucio",
+            "d.mon"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "zarya",
+            "jetpack cat"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "2026-10-30",
+      "team1": "ZETA DIVISION",
+      "team2": "Cheeseburger",
+      "score1": 18,
+      "score2": 3,
+      "winner": "ZETA DIVISION",
+      "bans": [
+        "doctrine",
+        "bastion",
+        "d.mon",
+        "kiriko",
+        "symmetra",
+        "orisa",
+        "zenyatta",
+        "shion",
+        "kiriko",
+        "tracer",
+        "d.mon",
+        "zenyatta",
+        "vendetta",
+        "doctrine",
+        "brigitte",
+        "orisa",
+        "wrecking ball",
+        "tracer",
+        "symmetra",
+        "jetpack cat",
+        "ramattra",
+        "juno",
+        "d.mon",
+        "cassidy",
+        "mei",
+        "zarya",
+        "bastion",
+        "orisa",
+        "zarya",
+        "ana",
+        "symmetra",
+        "dmon",
+        "jetpack cat",
+        "cassidy",
+        "d.mon",
+        "kiriko",
+        "jetpack cat",
+        "wrecking ball",
+        "cassidy",
+        "d.mon",
+        "bastion",
+        "zarya"
+      ],
+      "maps": [
+        {
+          "map": "Busan",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "doctrine",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "d.mon",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "symmetra",
+            "orisa"
+          ]
+        },
+        {
+          "map": "Busan",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "zenyatta",
+            "shion"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "Cheeseburger",
+          "bans": [
+            "kiriko",
+            "tracer"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "d.mon",
+            "zenyatta"
+          ]
+        },
+        {
+          "map": "Shambali Monastery",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "vendetta",
+            "doctrine"
+          ]
+        },
+        {
+          "map": "Samoa",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "brigitte",
+            "orisa"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "wrecking ball",
+            "tracer"
+          ]
+        },
+        {
+          "map": "Shambali Monastery",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "symmetra",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Busan",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "ramattra",
+            "juno"
+          ]
+        },
+        {
+          "map": "Esperanca",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "d.mon",
+            "cassidy"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "mei",
+            "zarya"
+          ]
+        },
+        {
+          "map": "Samoa",
+          "winner": "Cheeseburger",
+          "bans": [
+            "bastion",
+            "orisa"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "zarya",
+            "ana"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "Cheeseburger",
+          "bans": [
+            "symmetra",
+            "dmon"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "jetpack cat",
+            "cassidy"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "d.mon",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Busan",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "jetpack cat",
+            "wrecking ball"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "cassidy",
+            "d.mon"
+          ]
+        },
+        {
+          "map": "Eichenwalde",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "bastion",
+            "zarya"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "2026-10-30",
+      "team1": "Team Falcons",
+      "team2": "SEIJI ESPORTS",
+      "score1": 3,
+      "score2": 0,
+      "winner": "Team Falcons",
+      "bans": [
+        "bastion",
+        "brigitte",
+        "jetpack cat",
+        "orisa",
+        "sojourn",
+        "d.mon"
+      ],
+      "maps": [
+        {
+          "map": "Samoa",
+          "winner": "Team Falcons",
+          "bans": [
+            "bastion",
+            "brigitte"
+          ]
+        },
+        {
+          "map": "Shambali Monastery",
+          "winner": "Team Falcons",
+          "bans": [
+            "jetpack cat",
+            "orisa"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Team Falcons",
+          "bans": [
+            "sojourn",
+            "d.mon"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 EMEA Stage 3",
+      "date": "2026-10-31",
+      "team1": "Twisted Minds",
+      "team2": "Team Peps",
+      "score1": 2,
+      "score2": 3,
+      "winner": "Team Peps",
+      "bans": [
+        "hazard",
+        "bastion",
+        "jetpack cat",
+        "zarya",
+        "bastion",
+        "d.va",
+        "doctrine",
+        "sojourn",
+        "d.mon",
+        "vendetta",
+        "lifeweaver",
+        "widowmaker"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Twisted Minds",
+          "bans": [
+            "hazard",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Twisted Minds",
+          "bans": [
+            "jetpack cat",
+            "zarya"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Team Peps",
+          "bans": [
+            "bastion",
+            "d.va"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Team Peps",
+          "bans": [
+            "doctrine",
+            "sojourn"
+          ]
+        },
+        {
+          "map": "Havana",
+          "winner": "Team Peps",
+          "bans": [
+            "lifeweaver",
+            "widowmaker"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 EMEA Stage 3",
+      "date": "2026-10-31",
+      "team1": "Team Risk",
+      "team2": "1234",
+      "score1": 0,
+      "score2": 3,
+      "winner": "1234",
+      "bans": [
+        "wrecking ball",
+        "jetpack cat",
+        "vendetta",
+        "doctrine",
+        "ana",
+        "cassidy"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "1234",
+          "bans": [
+            "wrecking ball",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "1234",
+          "bans": [
+            "vendetta",
+            "doctrine"
+          ]
+        },
+        {
+          "map": "Eichenwalde",
+          "winner": "1234",
+          "bans": [
+            "ana",
+            "cassidy"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 NA Stage 3",
+      "date": "2026-10-31",
+      "team1": "Team Liquid",
+      "team2": "Dallas Fuel",
+      "score1": 1,
+      "score2": 3,
+      "winner": "Dallas Fuel",
+      "bans": [
+        "winston",
+        "doctrine",
+        "zenyatta",
+        "bastion",
+        "kiriko",
+        "d.va",
+        "d.mon",
+        "jetpack cat"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Team Liquid",
+          "bans": [
+            "winston",
+            "doctrine"
+          ]
+        },
+        {
+          "map": "Havana",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "zenyatta",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Paraiso",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "kiriko",
+            "d.va"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "d.mon",
+            "jetpack cat"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 NA Stage 3",
+      "date": "2026-10-31",
+      "team1": "The Kafe",
+      "team2": "Spacestation Gaming",
+      "score1": 2,
+      "score2": 3,
+      "winner": "Spacestation Gaming",
+      "bans": [
+        "d.va",
+        "jetpack cat",
+        "bastion",
+        "orisa",
+        "d.mon",
+        "bastion",
+        "zarya",
+        "kiriko",
+        "cassidy",
+        "doctrine"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "The Kafe",
+          "bans": [
+            "d.va",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Spacestation Gaming",
+          "bans": [
+            "bastion",
+            "orisa"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Spacestation Gaming",
+          "bans": [
+            "d.mon",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Midtown",
+          "winner": "The Kafe",
+          "bans": [
+            "zarya",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Spacestation Gaming",
+          "bans": [
+            "cassidy",
+            "doctrine"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "2026-10-31",
+      "team1": "Zanside Gaming",
+      "team2": "O2 Blast",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Zanside Gaming",
+      "bans": [
+        "vendetta",
+        "sigma",
+        "bastion",
+        "kiriko",
+        "doctrine",
+        "sierra",
+        "d.mon",
+        "cassidy"
+      ],
+      "maps": [
+        {
+          "map": "Nepal",
+          "winner": "Zanside Gaming",
+          "bans": [
+            "vendetta",
+            "sigma"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "O2 Blast",
+          "bans": [
+            "bastion",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Colosseo",
+          "winner": "Zanside Gaming",
+          "bans": [
+            "doctrine",
+            "sierra"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Zanside Gaming",
+          "bans": [
+            "d.mon",
+            "cassidy"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 EMEA Stage 3",
+      "date": "2026-11-01",
+      "team1": "Twisted Minds",
+      "team2": "1234",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Twisted Minds",
+      "bans": [
+        "vendetta",
+        "hazard",
+        "freja",
+        "d.mon",
+        "wrecking ball",
+        "jetpack cat",
+        "torbjorn",
+        "zenyatta"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "1234",
+          "bans": [
+            "vendetta",
+            "hazard"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Twisted Minds",
+          "bans": [
+            "freja",
+            "d.mon"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Twisted Minds",
+          "bans": [
+            "wrecking ball",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Havana",
+          "winner": "Twisted Minds",
+          "bans": [
+            "torbjorn",
+            "zenyatta"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 EMEA Stage 3",
+      "date": "2026-11-01",
+      "team1": "Team Peps",
+      "team2": "Twisted Minds",
+      "score1": 1,
+      "score2": 4,
+      "winner": "Twisted Minds",
+      "bans": [
+        "bastion",
+        "doctrine",
+        "zarya",
+        "jetpack cat",
+        "d.va",
+        "bastion",
+        "zenyatta",
+        "d.mon",
+        "sojourn",
+        "orisa"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Twisted Minds",
+          "bans": [
+            "bastion",
+            "doctrine"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Twisted Minds",
+          "bans": [
+            "zarya",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Team Peps",
+          "bans": [
+            "d.va",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Midtown",
+          "winner": "Twisted Minds",
+          "bans": [
+            "zenyatta",
+            "d.mon"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Twisted Minds",
+          "bans": [
+            "sojourn",
+            "orisa"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 NA Stage 3",
+      "date": "2026-11-01",
+      "team1": "Team Liquid",
+      "team2": "Spacestation Gaming",
+      "score1": 3,
+      "score2": 0,
+      "winner": "Team Liquid",
+      "bans": [
+        "zarya",
+        "freja",
+        "tracer",
+        "jetpack cat",
+        "jetpack cat",
+        "shion"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Team Liquid",
+          "bans": [
+            "zarya",
+            "freja"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Team Liquid",
+          "bans": [
+            "tracer",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Eichenwalde",
+          "winner": "Team Liquid",
+          "bans": [
+            "jetpack cat",
+            "shion"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 NA Stage 3",
+      "date": "2026-11-01",
+      "team1": "Dallas Fuel",
+      "team2": "Team Liquid",
+      "score1": 4,
+      "score2": 0,
+      "winner": "Dallas Fuel",
+      "bans": [
+        "d.va",
+        "widowmaker",
+        "vendetta",
+        "d.mon",
+        "cassidy",
+        "kiriko",
+        "zarya",
+        "shion"
+      ],
+      "maps": [
+        {
+          "map": "Busan",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "d.va",
+            "widowmaker"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "vendetta",
+            "d.mon"
+          ]
+        },
+        {
+          "map": "Paraiso",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "cassidy",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Runasapi",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "zarya",
+            "shion"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "2026-11-01",
+      "team1": "SEIJI ESPORTS",
+      "team2": "Zanside Gaming",
+      "score1": 2,
+      "score2": 3,
+      "winner": "Zanside Gaming",
+      "bans": [
+        "vendetta",
+        "orisa",
+        "zarya",
+        "bastion",
+        "bastion",
+        "doctrine",
+        "sojourn",
+        "zarya",
+        "brigitte",
+        "dva"
+      ],
+      "maps": [
+        {
+          "map": "Samoa",
+          "winner": "Zanside Gaming",
+          "bans": [
+            "vendetta",
+            "orisa"
+          ]
+        },
+        {
+          "map": "Shambali Monastery",
+          "winner": "SEIJI ESPORTS",
+          "bans": [
+            "zarya",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Colosseo",
+          "winner": "SEIJI ESPORTS",
+          "bans": [
+            "bastion",
+            "doctrine"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "Zanside Gaming",
+          "bans": [
+            "sojourn",
+            "zarya"
+          ]
+        },
+        {
+          "map": "Eichenwalde",
+          "winner": "Zanside Gaming",
+          "bans": [
+            "brigitte",
+            "dva"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-02",
+      "team1": "Team Liquid",
+      "team2": "TSM",
+      "score1": 2,
+      "score2": 0,
+      "winner": "Team Liquid",
+      "bans": [
+        "jetpack cat",
+        "junker queen",
+        "ana",
+        "hazard"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Team Liquid",
+          "bans": [
+            "jetpack cat",
+            "junker queen"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Team Liquid",
+          "bans": [
+            "ana",
+            "hazard"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-02",
+      "team1": "Team Peps",
+      "team2": "Spacestation Gaming",
+      "score1": 2,
+      "score2": 0,
+      "winner": "Team Peps",
+      "bans": [
+        "junker queen",
+        "reaper",
+        "zarya",
+        "jetpack cat"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Team Peps",
+          "bans": [
+            "junker queen",
+            "reaper"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Team Peps",
+          "bans": [
+            "zarya",
+            "jetpack cat"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-02",
+      "team1": "All Gamers",
+      "team2": "ZETA Division",
+      "score1": 0,
+      "score2": 2,
+      "winner": "ZETA Division",
+      "bans": [
+        "kiriko",
+        "mauga",
+        "lucio",
+        "hazard"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "ZETA Division",
+          "bans": [
+            "kiriko",
+            "mauga"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "ZETA Division",
+          "bans": [
+            "lucio",
+            "hazard"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-02",
+      "team1": "Crazy Raccoon",
+      "team2": "Varrel",
+      "score1": 2,
+      "score2": 0,
+      "winner": "Crazy Raccoon",
+      "bans": [
+        "dva",
+        "brigitte",
+        "sojourn",
+        "lucio"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "dva",
+            "brigitte"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "sojourn",
+            "lucio"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-03",
+      "team1": "T1",
+      "team2": "Team Liquid",
+      "score1": 3,
+      "score2": 0,
+      "winner": "T1",
+      "bans": [
+        "doctrine",
+        "hazard",
+        "ashe",
+        "winston",
+        "zarya",
+        "brigitte"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "T1",
+          "bans": [
+            "doctrine",
+            "hazard"
+          ]
+        },
+        {
+          "map": "Rialto",
+          "winner": "T1",
+          "bans": [
+            "ashe",
+            "winston"
+          ]
+        },
+        {
+          "map": "Midtown",
+          "winner": "T1",
+          "bans": [
+            "zarya",
+            "brigitte"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-03",
+      "team1": "Weibo Gaming",
+      "team2": "Team Peps",
+      "score1": 3,
+      "score2": 0,
+      "winner": "Weibo Gaming",
+      "bans": [
+        "kiriko",
+        "echo",
+        "lucio",
+        "junker queen",
+        "junker queen",
+        "genji"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "kiriko",
+            "echo"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "lucio",
+            "junker queen"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "junker queen",
+            "genji"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-03",
+      "team1": "Twisted Minds",
+      "team2": "ZETA Division",
+      "score1": 1,
+      "score2": 3,
+      "winner": "ZETA Division",
+      "bans": [
+        "mauga",
+        "kiriko",
+        "juno",
+        "dva",
+        "junker queen",
+        "sojourn",
+        "zarya",
+        "lucio"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "ZETA Division",
+          "bans": [
+            "mauga",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "ZETA Division",
+          "bans": [
+            "juno",
+            "dva"
+          ]
+        },
+        {
+          "map": "Midtown",
+          "winner": "Twisted Minds",
+          "bans": [
+            "junker queen",
+            "sojourn"
+          ]
+        },
+        {
+          "map": "Rialto",
+          "winner": "ZETA Division",
+          "bans": [
+            "zarya",
+            "lucio"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-03",
+      "team1": "Dallas Fuel",
+      "team2": "Crazy Raccoon",
+      "score1": 2,
+      "score2": 3,
+      "winner": "Crazy Raccoon",
+      "bans": [
+        "echo",
+        "doctrine",
+        "zarya",
+        "kiriko",
+        "junker queen",
+        "brigitte",
+        "reaper",
+        "orisa",
+        "lucio",
+        "tracer"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "echo",
+            "doctrine"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "zarya",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "junker queen",
+            "brigitte"
+          ]
+        },
+        {
+          "map": "Rialto",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "reaper",
+            "orisa"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "lucio",
+            "tracer"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-04",
+      "team1": "Dallas Fuel",
+      "team2": "TSM",
+      "score1": 2,
+      "score2": 0,
+      "winner": "Dallas Fuel",
+      "bans": [
+        "wrecking ball",
+        "bastion",
+        "freja",
+        "brigitte"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "wrecking ball",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "freja",
+            "brigitte"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-04",
+      "team1": "Twisted Minds",
+      "team2": "Spacestation Gaming",
+      "score1": 1,
+      "score2": 2,
+      "winner": "Spacestation Gaming",
+      "bans": [
+        "junker queen",
+        "kiriko",
+        "hazard",
+        "lucio",
+        "mauga",
+        "zenyatta"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Twisted Minds",
+          "bans": [
+            "junker queen",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "Spacestation Gaming",
+          "bans": [
+            "hazard",
+            "lucio"
+          ]
+        },
+        {
+          "map": "Midtown",
+          "winner": "Spacestation Gaming",
+          "bans": [
+            "mauga",
+            "zenyatta"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-04",
+      "team1": "Team Peps",
+      "team2": "All Gamers",
+      "score1": 2,
+      "score2": 0,
+      "winner": "Team Peps",
+      "bans": [
+        "brigitte",
+        "hazard",
+        "junker queen",
+        "lucio"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Team Peps",
+          "bans": [
+            "brigitte",
+            "hazard"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "Team Peps",
+          "bans": [
+            "junker queen",
+            "lucio"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-04",
+      "team1": "Team Liquid",
+      "team2": "Varrel",
+      "score1": 2,
+      "score2": 1,
+      "winner": "Team Liquid",
+      "bans": [
+        "jetpack cat",
+        "reaper",
+        "hazard",
+        "kiriko",
+        "echo",
+        "zarya"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Varrel",
+          "bans": [
+            "jetpack cat",
+            "reaper"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "Team Liquid",
+          "bans": [
+            "hazard",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Team Liquid",
+          "bans": [
+            "echo",
+            "zarya"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-04",
+      "team1": "Dallas Fuel",
+      "team2": "Spacestation Gaming",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Dallas Fuel",
+      "bans": [
+        "echo",
+        "junker queen",
+        "zarya",
+        "doctrine",
+        "dva",
+        "widowmaker",
+        "reaper",
+        "winston"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "echo",
+            "junker queen"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "Spacestation Gaming",
+          "bans": [
+            "zarya",
+            "doctrine"
+          ]
+        },
+        {
+          "map": "Watchpoint: Gibraltar",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "dva",
+            "widowmaker"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "reaper",
+            "winston"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-04",
+      "team1": "Team Peps",
+      "team2": "Team Liquid",
+      "score1": 2,
+      "score2": 3,
+      "winner": "Team Liquid",
+      "bans": [
+        "junker queen",
+        "lucio",
+        "juno",
+        "reinhardt",
+        "zarya",
+        "kiriko",
+        "echo",
+        "mercy",
+        "doctrine",
+        "hazard"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Team Liquid",
+          "bans": [
+            "junker queen",
+            "lucio"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "Team Liquid",
+          "bans": [
+            "juno",
+            "reinhardt"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Team Peps",
+          "bans": [
+            "zarya",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Rialto",
+          "winner": "Team Peps",
+          "bans": [
+            "echo",
+            "mercy"
+          ]
+        },
+        {
+          "map": "Colosseo",
+          "winner": "Team Liquid",
+          "bans": [
+            "doctrine",
+            "hazard"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-05",
+      "team1": "T1",
+      "team2": "Weibo Gaming",
+      "score1": 3,
+      "score2": 1,
+      "winner": "T1",
+      "bans": [
+        "pharah",
+        "mercy",
+        "zarya",
+        "lucio",
+        "ashe",
+        "ana",
+        "kiriko",
+        "genji"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "T1",
+          "bans": [
+            "pharah",
+            "mercy"
+          ]
+        },
+        {
+          "map": "Midtown",
+          "winner": "T1",
+          "bans": [
+            "zarya",
+            "lucio"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "ashe",
+            "ana"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "T1",
+          "bans": [
+            "kiriko",
+            "genji"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-05",
+      "team1": "ZETA Division",
+      "team2": "Crazy Raccoon",
+      "score1": 0,
+      "score2": 3,
+      "winner": "Crazy Raccoon",
+      "bans": [
+        "doctrine",
+        "cassidy",
+        "kiriko",
+        "reaper",
+        "hazard",
+        "pharah"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "doctrine",
+            "cassidy"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "kiriko",
+            "reaper"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "hazard",
+            "pharah"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-05",
+      "team1": "Weibo Gaming",
+      "team2": "Dallas Fuel",
+      "score1": 1,
+      "score2": 3,
+      "winner": "Dallas Fuel",
+      "bans": [
+        "doctrine",
+        "echo",
+        "widowmaker",
+        "brigitte",
+        "kiriko",
+        "junker queen",
+        "winston",
+        "juno"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "doctrine",
+            "echo"
+          ]
+        },
+        {
+          "map": "Watchpoint: Gibraltar",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "widowmaker",
+            "brigitte"
+          ]
+        },
+        {
+          "map": "Midtown",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "kiriko",
+            "junker queen"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "winston",
+            "juno"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-05",
+      "team1": "ZETA Division",
+      "team2": "Team Liquid",
+      "score1": 3,
+      "score2": 0,
+      "winner": "ZETA Division",
+      "bans": [
+        "doctrine",
+        "junker queen",
+        "kiriko",
+        "hazard",
+        "brigitte",
+        "mauga"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "ZETA Division",
+          "bans": [
+            "doctrine",
+            "junker queen"
+          ]
+        },
+        {
+          "map": "Midtown",
+          "winner": "ZETA Division",
+          "bans": [
+            "kiriko",
+            "hazard"
+          ]
+        },
+        {
+          "map": "Rialto",
+          "winner": "ZETA Division",
+          "bans": [
+            "brigitte",
+            "mauga"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-05",
+      "team1": "Dallas Fuel",
+      "team2": "ZETA Division",
+      "score1": 0,
+      "score2": 3,
+      "winner": "ZETA Division",
+      "bans": [
+        "echo",
+        "winston",
+        "ana",
+        "genji",
+        "junkerqueen",
+        "juno"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "ZETA Division",
+          "bans": [
+            "echo",
+            "winston"
+          ]
+        },
+        {
+          "map": "Watchpoint: Gibraltar",
+          "winner": "ZETA Division",
+          "bans": [
+            "ana",
+            "genji"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "ZETA Division",
+          "bans": [
+            "junkerqueen",
+            "juno"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-06",
+      "team1": "T1",
+      "team2": "Crazy Raccoon",
+      "score1": 3,
+      "score2": 2,
+      "winner": "T1",
+      "bans": [
+        "junker queen",
+        "brigitte",
+        "brigitte",
+        "mauga",
+        "winston",
+        "sojourn",
+        "doctrine",
+        "hazard",
+        "ashe",
+        "juno"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "T1",
+          "bans": [
+            "junker queen",
+            "brigitte"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "brigitte",
+            "mauga"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "T1",
+          "bans": [
+            "winston",
+            "sojourn"
+          ]
+        },
+        {
+          "map": "Watchpoint: Gibraltar",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "doctrine",
+            "hazard"
+          ]
+        },
+        {
+          "map": "Midtown",
+          "winner": "T1",
+          "bans": [
+            "ashe",
+            "juno"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-06",
+      "team1": "Crazy Raccoon",
+      "team2": "ZETA Division",
+      "score1": 0,
+      "score2": 3,
+      "winner": "ZETA Division",
+      "bans": [
+        "doctrine",
+        "reaper",
+        "ana",
+        "winston",
+        "mauga",
+        "juno"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "ZETA Division",
+          "bans": [
+            "doctrine",
+            "reaper"
+          ]
+        },
+        {
+          "map": "Watchpoint: Gibraltar",
+          "winner": "ZETA Division",
+          "bans": [
+            "ana",
+            "winston"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "ZETA Division",
+          "bans": [
+            "mauga",
+            "juno"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "2026-12-06",
+      "team1": "T1",
+      "team2": "ZETA Division",
+      "score1": 4,
+      "score2": 3,
+      "winner": "T1",
+      "bans": [
+        "pharah",
+        "mauga",
+        "tracer",
+        "brigitte",
+        "kiriko",
+        "reaper",
+        "zarya",
+        "kiriko",
+        "doctrine",
+        "genji",
+        "junker queen",
+        "lucio",
+        "brigitte",
+        "sojourn"
+      ],
+      "maps": [
+        {
+          "map": "Lijiang Tower",
+          "winner": "T1",
+          "bans": [
+            "pharah",
+            "mauga"
+          ]
+        },
+        {
+          "map": "Rialto",
+          "winner": "ZETA Division",
+          "bans": [
+            "tracer",
+            "brigitte"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "T1",
+          "bans": [
+            "kiriko",
+            "reaper"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "ZETA Division",
+          "bans": [
+            "zarya",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "T1",
+          "bans": [
+            "doctrine",
+            "genji"
+          ]
+        },
+        {
+          "map": "Watchpoint: Grímsvötn",
+          "winner": "ZETA Division",
+          "bans": [
+            "junker queen",
+            "lucio"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "T1",
+          "bans": [
+            "brigitte",
+            "sojourn"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 World Finals",
+      "date": "unknown",
+      "team1": "downtown detectives",
+      "team2": "uptown sleuths",
+      "score1": 0,
+      "score2": 1,
+      "winner": "uptown sleuths",
+      "bans": [],
+      "maps": [
+        {
+          "map": "King's Row",
+          "winner": "uptown sleuths",
+          "bans": []
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Midseason Championship",
+      "date": "unknown",
+      "team1": "Twisted Minds",
+      "team2": "Geekay Esports",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Twisted Minds",
+      "bans": [
+        "sojourn",
+        "jetpack cat",
+        "mizuki",
+        "mauga",
+        "vendetta",
+        "reinhardt",
+        "sigma",
+        "bastion"
+      ],
+      "maps": [
+        {
+          "map": "Nepal",
+          "winner": "Twisted Minds",
+          "bans": [
+            "sojourn",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "Twisted Minds",
+          "bans": [
+            "mizuki",
+            "mauga"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Geekay Esports",
+          "bans": [
+            "vendetta",
+            "reinhardt"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "Twisted Minds",
+          "bans": [
+            "sigma",
+            "bastion"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Midseason Championship",
+      "date": "unknown",
+      "team1": "Weibo Gaming",
+      "team2": "Spacestation Gaming",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Weibo Gaming",
+      "bans": [
+        "d.va",
+        "freja",
+        "mauga",
+        "mizuki",
+        "cassidy",
+        "ana",
+        "orisa",
+        "jetpack cat"
+      ],
+      "maps": [
+        {
+          "map": "Nepal",
+          "winner": "Spacestation Gaming",
+          "bans": [
+            "d.va",
+            "freja"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "mauga",
+            "mizuki"
+          ]
+        },
+        {
+          "map": "Shambali Monastery",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "cassidy",
+            "ana"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "orisa",
+            "jetpack cat"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Midseason Championship",
+      "date": "unknown",
+      "team1": "ZETA Division",
+      "team2": "Dallas Fuel",
+      "score1": 3,
+      "score2": 0,
+      "winner": "ZETA Division",
+      "bans": [
+        "mercy",
+        "d.va",
+        "sigma",
+        "ana",
+        "mauga",
+        "jetpack cat"
+      ],
+      "maps": [
+        {
+          "map": "Nepal",
+          "winner": "ZETA Division",
+          "bans": [
+            "mercy",
+            "d.va"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "ZETA Division",
+          "bans": [
+            "sigma",
+            "ana"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "ZETA Division",
+          "bans": [
+            "mauga",
+            "jetpack cat"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Midseason Championship",
+      "date": "unknown",
+      "team1": "Crazy Raccoon",
+      "team2": "T1",
+      "score1": 0,
+      "score2": 3,
+      "winner": "T1",
+      "bans": [
+        "mauga",
+        "bastion",
+        "vendetta",
+        "d.va",
+        "lucio",
+        "tracer"
+      ],
+      "maps": [
+        {
+          "map": "Nepal",
+          "winner": "T1",
+          "bans": [
+            "mauga",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "T1",
+          "bans": [
+            "vendetta",
+            "d.va"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "T1",
+          "bans": [
+            "lucio",
+            "tracer"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Midseason Championship",
+      "date": "unknown",
+      "team1": "Twisted Minds",
+      "team2": "Weibo Gaming",
+      "score1": 3,
+      "score2": 2,
+      "winner": "Twisted Minds",
+      "bans": [
+        "vendetta",
+        "dva",
+        "sigma",
+        "symmetra",
+        "mizuki",
+        "bastion",
+        "sojourn",
+        "sigma",
+        "mauga",
+        "kiriko"
+      ],
+      "maps": [
+        {
+          "map": "Nepal",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "vendetta",
+            "dva"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "sigma",
+            "symmetra"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "Twisted Minds",
+          "bans": [
+            "mizuki",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "Twisted Minds",
+          "bans": [
+            "sojourn",
+            "sigma"
+          ]
+        },
+        {
+          "map": "Colosseo",
+          "winner": "Twisted Minds",
+          "bans": [
+            "mauga",
+            "kiriko"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Midseason Championship",
+      "date": "unknown",
+      "team1": "ZETA Division",
+      "team2": "T1",
+      "score1": 3,
+      "score2": 0,
+      "winner": "ZETA Division",
+      "bans": [
+        "mercy",
+        "d.va",
+        "mauga",
+        "wuyang",
+        "vendetta",
+        "jetpack cat"
+      ],
+      "maps": [
+        {
+          "map": "Busan",
+          "winner": "ZETA Division",
+          "bans": [
+            "mercy",
+            "d.va"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "ZETA Division",
+          "bans": [
+            "mauga",
+            "wuyang"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "ZETA Division",
+          "bans": [
+            "vendetta",
+            "jetpack cat"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Midseason Championship",
+      "date": "unknown",
+      "team1": "Twisted Minds",
+      "team2": "Zeta Division",
+      "score1": 2,
+      "score2": 4,
+      "winner": "Zeta Division",
+      "bans": [
+        "tracer",
+        "lucio",
+        "mizuki",
+        "reinhardt",
+        "mauga",
+        "kiriko",
+        "vendetta",
+        "ramattra",
+        "sigma",
+        "symmetra",
+        "zarya",
+        "bastion"
+      ],
+      "maps": [
+        {
+          "map": "Busan",
+          "winner": "Zeta Division",
+          "bans": [
+            "tracer",
+            "lucio"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "Twisted Minds",
+          "bans": [
+            "mizuki",
+            "reinhardt"
+          ]
+        },
+        {
+          "map": "Colosseo",
+          "winner": "Zeta Division",
+          "bans": [
+            "mauga",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Twisted Minds",
+          "bans": [
+            "vendetta",
+            "ramattra"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "Zeta Division",
+          "bans": [
+            "sigma",
+            "symmetra"
+          ]
+        },
+        {
+          "map": "Eichenwalde",
+          "winner": "Zeta Division",
+          "bans": [
+            "zarya",
+            "bastion"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Midseason Championship",
+      "date": "unknown",
+      "team1": "Weibo Gaming",
+      "team2": "T1",
+      "score1": 0,
+      "score2": 3,
+      "winner": "T1",
+      "bans": [
+        "wrecking ball",
+        "shion",
+        "vendetta",
+        "d.va",
+        "tracer",
+        "jetpack cat"
+      ],
+      "maps": [
+        {
+          "map": "Nepal",
+          "winner": "T1",
+          "bans": [
+            "wrecking ball",
+            "shion"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "T1",
+          "bans": [
+            "vendetta",
+            "d.va"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "T1",
+          "bans": [
+            "tracer",
+            "jetpack cat"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Twisted Minds",
+      "team2": "All Gamers",
+      "score1": 2,
+      "score2": 0,
+      "winner": "Twisted Minds",
+      "bans": [
+        "symmetra",
+        "lucio",
+        "lucio",
+        "sojourn"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Twisted Minds",
+          "bans": [
+            "symmetra",
+            "lucio"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Twisted Minds",
+          "bans": [
+            "lucio",
+            "sojourn"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Dallas Fuel",
+      "team2": "Crazy Raccoon",
+      "score1": 0,
+      "score2": 2,
+      "winner": "Crazy Raccoon",
+      "bans": [
+        "bastion",
+        "ana",
+        "jetpack cat",
+        "widowmaker"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "bastion",
+            "ana"
+          ]
+        },
+        {
+          "map": "Circuit Royal",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "jetpack cat",
+            "widowmaker"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Weibo Gaming",
+      "team2": "Virtus.Pro",
+      "score1": 1,
+      "score2": 2,
+      "winner": "Virtus.Pro",
+      "bans": [
+        "symmetra",
+        "zarya",
+        "cassidy",
+        "jetpack cat",
+        "ramattra",
+        "wuyang"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Virtus.Pro",
+          "bans": [
+            "symmetra",
+            "zarya"
+          ]
+        },
+        {
+          "map": "Numbani",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "cassidy",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Virtus.Pro",
+          "bans": [
+            "ramattra",
+            "wuyang"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "ZETA DIVISION",
+      "team2": "Spacestation Gaming",
+      "score1": 2,
+      "score2": 0,
+      "winner": "ZETA DIVISION",
+      "bans": [
+        "d.va",
+        "ana",
+        "sojourn",
+        "illari"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "d.va",
+            "ana"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "sojourn",
+            "illari"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Twisted Minds",
+      "team2": "Crazy Raccoon",
+      "score1": 0,
+      "score2": 3,
+      "winner": "Crazy Raccoon",
+      "bans": [
+        "winston",
+        "cassidy",
+        "bastion",
+        "illari",
+        "symmetra",
+        "juno"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "winston",
+            "cassidy"
+          ]
+        },
+        {
+          "map": "Rialto",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "bastion",
+            "illari"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "symmetra",
+            "juno"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Virtus.Pro",
+      "team2": "zeta division",
+      "score1": 1,
+      "score2": 3,
+      "winner": "zeta division",
+      "bans": [
+        "dva",
+        "ana",
+        "mizuki",
+        "zarya",
+        "kiriko",
+        "tracer",
+        "illari",
+        "symmetra"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "zeta division",
+          "bans": [
+            "dva",
+            "ana"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Virtus.Pro",
+          "bans": [
+            "mizuki",
+            "zarya"
+          ]
+        },
+        {
+          "map": "Rialto",
+          "winner": "zeta division",
+          "bans": [
+            "kiriko",
+            "tracer"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "zeta division",
+          "bans": [
+            "illari",
+            "symmetra"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Crazy Raccoon",
+      "team2": "ZETA DIVISION",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Crazy Raccoon",
+      "bans": [
+        "bastion",
+        "kiriko",
+        "cassidy",
+        "mizuki",
+        "sierra",
+        "lucio",
+        "domina",
+        "symmetra"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "bastion",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Circuit Royal",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "cassidy",
+            "mizuki"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "sierra",
+            "lucio"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "domina",
+            "symmetra"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "All Gamers",
+      "team2": "Dallas Fuel",
+      "score1": 0,
+      "score2": 2,
+      "winner": "Dallas Fuel",
+      "bans": [
+        "dva",
+        "cassidy",
+        "symmetra",
+        "ana"
+      ],
+      "maps": [
+        {
+          "map": "Antarctic Peninsula",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "dva",
+            "cassidy"
+          ]
+        },
+        {
+          "map": "Runasapi",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "symmetra",
+            "ana"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Weibo Gaming",
+      "team2": "Spacestation Gaming",
+      "score1": 2,
+      "score2": 0,
+      "winner": "Weibo Gaming",
+      "bans": [
+        "lifeweaver",
+        "zarya",
+        "symmetra",
+        "kiriko"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "lifeweaver",
+            "zarya"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "symmetra",
+            "kiriko"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Virtus.pro",
+      "team2": "Dallas Fuel",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Virtus.pro",
+      "bans": [
+        "ana",
+        "d.va",
+        "pharah",
+        "kiriko",
+        "wuyang",
+        "symmetra",
+        "mauga",
+        "lucio"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Virtus.pro",
+          "bans": [
+            "ana",
+            "d.va"
+          ]
+        },
+        {
+          "map": "Dorado",
+          "winner": "Dallas Fuel",
+          "bans": [
+            "pharah",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Virtus.pro",
+          "bans": [
+            "wuyang",
+            "symmetra"
+          ]
+        },
+        {
+          "map": "Numbani",
+          "winner": "Virtus.pro",
+          "bans": [
+            "mauga",
+            "lucio"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Twisted Minds",
+      "team2": "Weibo Gaming",
+      "score1": 3,
+      "score2": 1,
+      "winner": "Twisted Minds",
+      "bans": [
+        "jetpack cat",
+        "cassidy",
+        "mizuki",
+        "genji",
+        "mauga",
+        "pharah",
+        "widowmaker",
+        "illari",
+        "bastion",
+        "d.va"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Twisted Minds",
+          "bans": [
+            "jetpack cat",
+            "cassidy"
+          ]
+        },
+        {
+          "map": "Runasapi",
+          "winner": "Twisted Minds",
+          "bans": [
+            "mauga",
+            "pharah"
+          ]
+        },
+        {
+          "map": "Circuit Royal",
+          "winner": "Weibo Gaming",
+          "bans": [
+            "widowmaker",
+            "illari"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Twisted Minds",
+          "bans": [
+            "bastion",
+            "d.va"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Virtus.pro",
+      "team2": "Twisted Minds",
+      "score1": 1,
+      "score2": 3,
+      "winner": "Twisted Minds",
+      "bans": [
+        "cassidy",
+        "ramattra",
+        "zarya",
+        "symmetra",
+        "bastion",
+        "illari",
+        "juno",
+        "d.va"
+      ],
+      "maps": [
+        {
+          "map": "Oasis",
+          "winner": "Twisted Minds",
+          "bans": [
+            "cassidy",
+            "ramattra"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Virtus.pro",
+          "bans": [
+            "zarya",
+            "symmetra"
+          ]
+        },
+        {
+          "map": "Rialto",
+          "winner": "Twisted Minds",
+          "bans": [
+            "bastion",
+            "illari"
+          ]
+        },
+        {
+          "map": "Runasapi",
+          "winner": "Twisted Minds",
+          "bans": [
+            "juno",
+            "d.va"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "ZETA DIVISION",
+      "team2": "Twisted Minds",
+      "score1": 1,
+      "score2": 3,
+      "winner": "Twisted Minds",
+      "bans": [
+        "dva",
+        "ana",
+        "ramattra",
+        "mei",
+        "lucio",
+        "bastion",
+        "kiriko",
+        "pharah"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Twisted Minds",
+          "bans": [
+            "dva",
+            "ana"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Twisted Minds",
+          "bans": [
+            "ramattra",
+            "mei"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "ZETA DIVISION",
+          "bans": [
+            "lucio",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Circuit Royal",
+          "winner": "Twisted Minds",
+          "bans": [
+            "kiriko",
+            "pharah"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Crazy Raccoon",
+      "team2": "Twisted Minds",
+      "score1": 4,
+      "score2": 3,
+      "winner": "Crazy Raccoon",
+      "bans": [
+        "d.va",
+        "ana",
+        "illari",
+        "bastion",
+        "juno",
+        "pharah",
+        "symmetra",
+        "kiriko",
+        "cassidy",
+        "mizuki",
+        "lucio",
+        "mei",
+        "sojourn",
+        "jetpack cat"
+      ],
+      "maps": [
+        {
+          "map": "Ilios",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "d.va",
+            "ana"
+          ]
+        },
+        {
+          "map": "Circuit Royal",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "illari",
+            "bastion"
+          ]
+        },
+        {
+          "map": "King's Row",
+          "winner": "Twisted Minds",
+          "bans": [
+            "juno",
+            "pharah"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Twisted Minds",
+          "bans": [
+            "symmetra",
+            "kiriko"
+          ]
+        },
+        {
+          "map": "Runasapi",
+          "winner": "Twisted Minds",
+          "bans": [
+            "cassidy",
+            "mizuki"
+          ]
+        },
+        {
+          "map": "Oasis",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "lucio",
+            "mei"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "sojourn",
+            "jetpack cat"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "OWCS Japan",
+      "team2": "Team World",
+      "score1": 1,
+      "score2": 0,
+      "winner": "OWCS Japan",
+      "bans": [],
+      "maps": [
+        {
+          "map": "Neon Junction",
+          "winner": "OWCS Japan",
+          "bans": []
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Champions Clash",
+      "date": "unknown",
+      "team1": "Team Hashimoto",
+      "team2": "Team Shimada",
+      "score1": 1,
+      "score2": 0,
+      "winner": "Team Hashimoto",
+      "bans": [],
+      "maps": [
+        {
+          "map": "Hanaoka",
+          "winner": "Team Hashimoto",
+          "bans": []
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "unknown",
+      "team1": "Cheeseburger",
+      "team2": "Team Falcons",
+      "score1": 0,
+      "score2": 4,
+      "winner": "Team Falcons",
+      "bans": [
+        "bastion",
+        "illari",
+        "lucio",
+        "symmetra",
+        "brigitte",
+        "cassidy",
+        "d.va",
+        "illari"
+      ],
+      "maps": [
+        {
+          "map": "Nepal",
+          "winner": "Team Falcons",
+          "bans": [
+            "bastion",
+            "illari"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "Team Falcons",
+          "bans": [
+            "lucio",
+            "symmetra"
+          ]
+        },
+        {
+          "map": "Eichenwalde",
+          "winner": "Team Falcons",
+          "bans": [
+            "brigitte",
+            "cassidy"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "Team Falcons",
+          "bans": [
+            "d.va",
+            "illari"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "unknown",
+      "team1": "T1",
+      "team2": "Zanside Gaming",
+      "score1": 4,
+      "score2": 1,
+      "winner": "T1",
+      "bans": [
+        "brigitte",
+        "mauga",
+        "wuyang",
+        "bastion",
+        "jetpack cat",
+        "wrecking ball",
+        "kiriko",
+        "zarya",
+        "hazard",
+        "doctrine"
+      ],
+      "maps": [
+        {
+          "map": "Busan",
+          "winner": "T1",
+          "bans": [
+            "brigitte",
+            "mauga"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "T1",
+          "bans": [
+            "wuyang",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "T1",
+          "bans": [
+            "jetpack cat",
+            "wrecking ball"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "Zanside Gaming",
+          "bans": [
+            "kiriko",
+            "zarya"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "T1",
+          "bans": [
+            "hazard",
+            "doctrine"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "unknown",
+      "team1": "ZETA Division",
+      "team2": "Team Falcons",
+      "score1": 4,
+      "score2": 1,
+      "winner": "ZETA Division",
+      "bans": [
+        "shion",
+        "ana",
+        "kiriko",
+        "tracer",
+        "brigitte",
+        "zarya",
+        "zarya",
+        "bastion",
+        "lucio",
+        "ramattra"
+      ],
+      "maps": [
+        {
+          "map": "Busan",
+          "winner": "ZETA Division",
+          "bans": [
+            "shion",
+            "ana"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Team Falcons",
+          "bans": [
+            "kiriko",
+            "tracer"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "ZETA Division",
+          "bans": [
+            "brigitte",
+            "zarya"
+          ]
+        },
+        {
+          "map": "Eichenwalde",
+          "winner": "ZETA Division",
+          "bans": [
+            "zarya",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "ZETA Division",
+          "bans": [
+            "lucio",
+            "ramattra"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "unknown",
+      "team1": "Crazy Raccoon",
+      "team2": "T1",
+      "score1": 3,
+      "score2": 4,
+      "winner": "T1",
+      "bans": [
+        "mauga",
+        "shion",
+        "zenyatta",
+        "bastion",
+        "hazard",
+        "jetpack cat",
+        "bastion",
+        "dva",
+        "reaper",
+        "winston",
+        "cassidy",
+        "lucio",
+        "junker queen",
+        "tracer"
+      ],
+      "maps": [
+        {
+          "map": "Busan",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "mauga",
+            "shion"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "T1",
+          "bans": [
+            "zenyatta",
+            "bastion"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "hazard",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Shambali Monastery",
+          "winner": "T1",
+          "bans": [
+            "bastion",
+            "dva"
+          ]
+        },
+        {
+          "map": "Colosseo",
+          "winner": "T1",
+          "bans": [
+            "reaper",
+            "winston"
+          ]
+        },
+        {
+          "map": "Nepal",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "cassidy",
+            "lucio"
+          ]
+        },
+        {
+          "map": "New Junk City",
+          "winner": "T1",
+          "bans": [
+            "junker queen",
+            "tracer"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "unknown",
+      "team1": "ZETA Division",
+      "team2": "T1",
+      "score1": 1,
+      "score2": 4,
+      "winner": "T1",
+      "bans": [
+        "mercy",
+        "d.va",
+        "kiriko",
+        "cassidy",
+        "shion",
+        "orisa",
+        "mei",
+        "jetpack cat",
+        "mauga",
+        "bastion"
+      ],
+      "maps": [
+        {
+          "map": "Busan",
+          "winner": "T1",
+          "bans": [
+            "mercy",
+            "d.va"
+          ]
+        },
+        {
+          "map": "Route 66",
+          "winner": "ZETA Division",
+          "bans": [
+            "kiriko",
+            "cassidy"
+          ]
+        },
+        {
+          "map": "Aatlis",
+          "winner": "T1",
+          "bans": [
+            "shion",
+            "orisa"
+          ]
+        },
+        {
+          "map": "Neon Junction",
+          "winner": "T1",
+          "bans": [
+            "mei",
+            "jetpack cat"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "T1",
+          "bans": [
+            "mauga",
+            "bastion"
+          ]
+        }
+      ]
+    },
+    {
+      "tournament": "OWCS 2026 Korea Stage 3",
+      "date": "unknown",
+      "team1": "Team Falcons",
+      "team2": "Crazy Raccoon",
+      "score1": 1,
+      "score2": 4,
+      "winner": "Crazy Raccoon",
+      "bans": [
+        "bastion",
+        "orisa",
+        "jetpack cat",
+        "mauga",
+        "lucio",
+        "cassidy",
+        "wuyang",
+        "roadhog",
+        "wrecking ball",
+        "brigitte"
+      ],
+      "maps": [
+        {
+          "map": "Nepal",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "bastion",
+            "orisa"
+          ]
+        },
+        {
+          "map": "Shambali Monastery",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "jetpack cat",
+            "mauga"
+          ]
+        },
+        {
+          "map": "Suravasa",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "lucio",
+            "cassidy"
+          ]
+        },
+        {
+          "map": "Eichenwalde",
+          "winner": "Team Falcons",
+          "bans": [
+            "wuyang",
+            "roadhog"
+          ]
+        },
+        {
+          "map": "Esperança",
+          "winner": "Crazy Raccoon",
+          "bans": [
+            "wrecking ball",
+            "brigitte"
+          ]
+        }
+      ]
+    }
+  ]
+}

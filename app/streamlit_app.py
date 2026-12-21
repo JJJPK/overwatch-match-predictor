@@ -19,6 +19,7 @@ if str(ROOT_DIR) not in sys.path:
 
 from src.config import HERO_LIST, METRICS_DIR, PLOTS_DIR  # noqa: E402
 from src.ow2_live import DIVISIONS, GAMEMODES, PLATFORMS, REGIONS, OW2LiveService  # noqa: E402
+from src.owcs import OWCSService  # noqa: E402
 from src.predictor import MODEL_LABELS, MatchPredictorService  # noqa: E402
 
 st.set_page_config(
@@ -39,6 +40,11 @@ def get_local_service() -> MatchPredictorService:
 @st.cache_resource
 def get_ow2_service() -> OW2LiveService:
     return OW2LiveService()
+
+
+@st.cache_resource
+def get_owcs_service() -> OWCSService:
+    return OWCSService()
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -137,14 +143,96 @@ def main() -> None:
     )
 
     ow2_svc = get_ow2_service()
-    tab_ow2, tab_predict, tab_bench, tab_mlops = st.tabs(
+    owcs_svc = get_owcs_service()
+    tab_ow2, tab_owcs, tab_predict, tab_bench, tab_mlops = st.tabs(
         [
             "🔥 OW2 5v5 Live Meta",
+            "🏆 OWCS 2026 Pro",
             "⚔️ ML Predictor (6v6)",
             "📊 Model Benchmarks & Calibration",
             "⚙️ MLOps Architecture",
         ]
     )
+
+    with tab_owcs:
+        st.subheader("OWCS 2026 Pro Esports — Elo Predictor & Hero Ban Analytics")
+        st.caption(
+            f"Ingested **{len(owcs_svc.matches)} real OWCS 2026 series** across "
+            f"**{len(owcs_svc.tournaments)} tournaments** via the Liquipedia Overwatch Wiki API "
+            "(World Finals, Midseason Championship, Champions Clash, EMEA / NA / Korea Stage 3)."
+        )
+
+        owcs_teams = owcs_svc.teams
+        if len(owcs_teams) >= 2:
+            tc1, tc2 = st.columns(2)
+            with tc1:
+                team1 = st.selectbox("🔵 Team 1", options=owcs_teams, index=0, key="owcs_t1")
+            with tc2:
+                team2 = st.selectbox(
+                    "🔴 Team 2",
+                    options=owcs_teams,
+                    index=min(1, len(owcs_teams) - 1),
+                    key="owcs_t2",
+                )
+
+            owcs_pred = owcs_svc.predict_match(team1, team2)
+            p1 = owcs_pred["team1_win_probability"]
+            p2 = owcs_pred["team2_win_probability"]
+            h2h = owcs_pred["head_to_head"]
+
+            pm1, pm2, pm3, pm4 = st.columns(4)
+            pm1.metric(f"🔵 {owcs_pred['team1']}", f"{p1 * 100:.1f}%", f"Elo {owcs_pred['team1_elo']}")
+            pm2.metric(f"🔴 {owcs_pred['team2']}", f"{p2 * 100:.1f}%", f"Elo {owcs_pred['team2_elo']}")
+            pm3.metric("Elo Diff", f"{owcs_pred['elo_diff']:+.1f}")
+            pm4.metric("H2H (2026)", f"{h2h['team1_wins']} - {h2h['team2_wins']}", f"{h2h['matches_played']} series")
+            st.progress(p1, text=f"{owcs_pred['team1']} {p1 * 100:.1f}%  |  {owcs_pred['team2']} {p2 * 100:.1f}%")
+
+        lb_col, ban_col = st.columns(2)
+        with lb_col:
+            st.markdown("#### 📊 OWCS 2026 Chronological Elo Rankings")
+            st.dataframe(
+                pd.DataFrame(owcs_svc.leaderboard()).rename(
+                    columns={
+                        "rank": "#",
+                        "team": "Team",
+                        "elo": "Elo",
+                        "wins": "W",
+                        "losses": "L",
+                        "win_rate_pct": "Win %",
+                        "map_diff": "Map ±",
+                    }
+                ),
+                use_container_width=True,
+                hide_index=True,
+            )
+
+        with ban_col:
+            st.markdown("#### 🚫 Top Pro Hero Bans (OWCS 2026)")
+            bans = owcs_svc.top_bans(12)
+            if bans:
+                ban_df = pd.DataFrame(bans).iloc[::-1]
+                fig, ax = plt.subplots(figsize=(6, 4.2))
+                ax.barh(ban_df["hero"], ban_df["ban_rate_pct"], color="#f97316", height=0.65)
+                ax.set_xlabel("Ban Rate (% of parsed maps)")
+                for i, (rate, cnt) in enumerate(zip(ban_df["ban_rate_pct"], ban_df["bans"])):
+                    ax.text(rate + 0.3, i, f"{rate:.1f}% ({cnt})", va="center", fontsize=8)
+                fig.tight_layout()
+                st.pyplot(fig)
+                plt.close(fig)
+
+        with st.expander("🗓️ Recent Parsed OWCS 2026 Matches"):
+            recent_rows = [
+                {
+                    "Date": m["date"],
+                    "Tournament": m["tournament"],
+                    "Team 1": m["team1"],
+                    "Score": f"{m['score1']} - {m['score2']}",
+                    "Team 2": m["team2"],
+                    "Winner": m["winner"],
+                }
+                for m in reversed(owcs_svc.matches[-25:])
+            ]
+            st.dataframe(pd.DataFrame(recent_rows), use_container_width=True, hide_index=True)
 
     with tab_ow2:
         st.subheader("Overwatch 2 (5v5) Live Matchup Estimator — OverFast API")
