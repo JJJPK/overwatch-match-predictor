@@ -5,10 +5,12 @@ Tri-mode **Overwatch 2 (5v5 Live Meta)**, **OWCS 2026 Pro Esports**, & **Histori
 2. **🏆 OWCS 2026 Pro Esports Mode (`Liquipedia Overwatch Wiki API`)** — Parses real **OWCS 2026** tournament series (**69 matches** across World Finals, Midseason Championship, Champions Clash, EMEA / NA / Korea Stage 3), computes chronological **Elo power rankings**, tracks **pro hero bans**, and serves head-to-head series win probabilities.
 3. **⚔️ Verified Supervised ML Benchmark (`39,733 Real Matches`)** — Trains and compares **Logistic Regression**, **XGBoost**, **LightGBM**, and a **PyTorch Residual MLP** with chronological splits, antisymmetric features, calibration curves, **FastAPI**, **Docker**, **GitHub Actions CI**, and **Streamlit**.
 
+🚀 **Live Demo:** [overwatch-match-predictor-karwuvgdguklduc2za5khd.streamlit.app](https://overwatch-match-predictor-karwuvgdguklduc2za5khd.streamlit.app/)
+
+![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-FF4B4B?logo=streamlit&logoColor=white)
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-ResMLP-EE4C2C?logo=pytorch&logoColor=white)
 
 ---
