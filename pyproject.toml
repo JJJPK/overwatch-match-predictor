@@ -1,0 +1,17 @@
+[project]
+name = "overwatch-match-predictor"
+version = "0.1.0"
+description = "End-to-end MLOps Overwatch match outcome prediction pipeline with calibration benchmarks, FastAPI, Docker, CI, and Streamlit."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

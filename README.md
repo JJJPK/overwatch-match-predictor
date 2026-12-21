@@ -1,0 +1,117 @@
+# Overwatch Match Outcome Predictor (End-to-End MLOps)
+
+Calibrated win-probability prediction for **Overwatch** team compositions across **39,733 real competitive & quick-play matches**, enriched via the live **OverFast REST API**, benchmarked across four model families, and served with **FastAPI**, **Docker**, **GitHub Actions CI**, and **Streamlit**.
+
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-ResMLP-EE4C2C?logo=pytorch&logoColor=white)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Z["Zenodo OverTrack Dataset\n(39,733 usable matches)"] --> I["src/data_ingest.py"]
+    O["OverFast REST API\n(hero metadata & roles)"] --> I
+    I --> F["src/features.py\n38 leak-free antisymmetric features"]
+    F --> T["src/train.py\nChronological 70/15/15 split\n+ symmetric swap aug"]
+    T --> M["artifacts/models/\nLogReg | XGBoost | LightGBM | PyTorch ResMLP"]
+    M --> API["api/main.py\nFastAPI + Pydantic v2\n(Dockerized)"]
+    API --> UI["app/streamlit_app.py\nInteractive Demo & Diagnostics"]
+    M --> UI
+```
+
+---
+
+## Key ML Engineering & Data Integrity Decisions
+
+- **Zero Target Leakage:** Outcome-derived columns (`won_fights`, `blue_won_fights`, `red_won_fights`, `duration`) are strictly excluded from the feature pipeline.
+- **Chronological Evaluation Split (70 / 15 / 15):** Models train on the oldest 27,813 matches, validate on the next 5,960, and are evaluated on the newest **5,960** matches (`2020-02-14` → `2020-05-26`) to avoid future patch/meta leakage.
+- **Voluntary-Uploader Side-Bias Correction:** Raw OverTrack.gg uploads skew Blue team win rate to **55.63%**. Representing every matchup with strictly **antisymmetric features** (`f(Blue) - f(Red)`) paired with symmetric team-swap augmentation enforces `P(A beats B) + P(B beats A) ≈ 1.0`.
+- **Post-Hoc Calibration:** The PyTorch Residual MLP uses validation **temperature scaling** (`T = 1.0747`), reducing Expected Calibration Error (ECE) by **20.5%** (`0.0146` → `0.0116`) and improving Log-Loss (`0.5646` → `0.5642`).
+- **Live REST Metadata Integration:** Hero display names, portraits, and roles are synced from [OverFast API](https://overfast-api.tekrop.fr/) with graceful offline fallback.
+
+---
+
+## Benchmark Results (Held-Out Chronological Test Set, Symmetric 50/50)
+
+| Model | ROC-AUC ↑ | Log-Loss ↓ | Brier Score ↓ | ECE (10-bin) ↓ | Accuracy ↑ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Logistic Regression (L2 Baseline) | 0.7863 | 0.5605 | 0.1886 | 0.0185 | 71.59% |
+| XGBoost | 0.7942 | 0.5502 | 0.1851 | 0.0096 | 71.80% |
+| **LightGBM** ⭐ *(Selected)* | **0.7949** | **0.5493** | **0.1848** | **0.0096** | **71.90%** |
+| PyTorch ResMLP (Temp-Scaled) | 0.7817 | 0.5642 | 0.1904 | 0.0116 | 71.62% |
+
+*Key finding:* Regularized gradient boosted trees (LightGBM / XGBoost) outperform the residual neural network on low-dimensional structured composition features, achieving **< 1% ECE** out of the box and lowest proper scoring losses.
+
+### Diagnostic Plots
+
+| Calibration Curve (Reliability Diagram) | ROC Curves |
+| :---: | :---: |
+| ![Calibration Curve](artifacts/plots/calibration_curve.png) | ![ROC Curves](artifacts/plots/roc_curves.png) |
+
+| Model Comparison | Hero Win-Impact Weights |
+| :---: | :---: |
+| ![Model Comparison](artifacts/plots/model_comparison.png) | ![Hero Impact](artifacts/plots/hero_impact.png) |
+
+---
+
+## Quickstart (Local)
+
+```bash
+# 1. Install dependencies
+python -m venv .venv && source .venv/bin/activate
+pip install --index-url https://download.pytorch.org/whl/cpu \
+  --extra-index-url https://pypi.org/simple -r requirements-dev.txt
+
+# 2. Download data, enrich hero metadata, train all 4 models & generate plots
+python -m src.train
+
+# 3. Run FastAPI inference server
+uvicorn api.main:app --reload --port 8000
+# Docs: http://localhost:8000/docs
+
+# 4. Run Streamlit interactive demo
+API_BASE_URL=http://localhost:8000 streamlit run app/streamlit_app.py
+```
+
+### Run via Docker Compose
+
+```bash
+docker compose up --build
+# FastAPI:   http://localhost:8000/docs
+# Streamlit: http://localhost:8501
+```
+
+### Tests & Lint
+
+```bash
+ruff check src api app tests
+pytest -v
+```
+
+---
+
+## Free Cloud Deployment Guide
+
+1. **Streamlit Community Cloud (Interactive Demo UI — Free):**
+   - Push this repo to GitHub.
+   - Go to [share.streamlit.io](https://share.streamlit.io) → **New app** → select your repo, branch `main`, main file `app/streamlit_app.py`.
+   - The app automatically runs in embedded inference mode using the committed model artifacts (or point `API_BASE_URL` in **Secrets** to your deployed FastAPI URL).
+2. **Hugging Face Spaces / Render (FastAPI Docker Backend — Free Tier):**
+   - Create a new **Docker Space** on Hugging Face Spaces (or a **Web Service** on Render using `Dockerfile`), connect this repo, and expose port `8000` (or `7860` on HF Spaces).
+
+---
+
+## Limitations & Next Steps
+
+- **Dataset Era:** The public Zenodo OverTrack archive covers **OW1 6v6** matches (`2020-02` to `2020-05`, 32 heroes). Blizzard does not provide an official live OW2 match-timeline API, so OW1 role assignments (e.g., Doomfist as Damage) are preserved for model fidelity while OverFast API supplies live metadata.
+- **Future Work:** Add out-of-fold hero-pair synergy/counter embeddings, ingest recent OWCS tournament CSVs (5v5) for cross-era domain adaptation, and add SHAP TreeExplainer attribution endpoints.
+
+## Data Sources
+
+- **Match Data:** Zenodo — *OverWatch Match Data* (record `10359600`, sourced from OverTrack.gg).
+- **Hero Metadata API:** [OverFast API](https://overfast-api.tekrop.fr/) (unofficial REST API, MIT License).
